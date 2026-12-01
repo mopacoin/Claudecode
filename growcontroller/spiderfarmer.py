@@ -295,7 +295,8 @@ class GGSLink:
     def _session(self):
         att = self.transport(self.mac)
         try:
-            rx, last_rx, last_req, last_cfg = Reassembler(), time.monotonic(), 0.0, 0.0
+            # -inf statt 0: monotonic() zählt ab Systemstart, nach einem Reboot kam die Konfiguration sonst erst nach 5 min
+            rx, last_rx, last_req, last_cfg = Reassembler(), time.monotonic(), float("-inf"), float("-inf")
             time.sleep(1.5)  # MTU/CCCD-Antworten abwarten
             while not self.stopping:
                 now = time.monotonic()
